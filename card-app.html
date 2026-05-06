@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+        }
+        input {
+            padding: 10px;
+            margin: 5px;
+            width: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+        }
+        .card {
+            border: 2px solid #333;
+            width: 250px;
+            margin: 20px auto;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Student Card Generator</h2>
+
+    <input type="text" id="name" placeholder="Enter Name"><br>
+    <input type="number" id="age" placeholder="Enter Age"><br>
+    <input type="text" id="class" placeholder="Enter Class"><br>
+
+    <button onclick="generateCard()">Generate Card</button>
+
+    <div class="card" id="card">
+        <h3>Student Card</h3>
+        <p><b>Name:</b> <span id="cName"></span></p>
+        <p><b>Age:</b> <span id="cAge"></span></p>
+        <p><b>Class:</b> <span id="cClass"></span></p>
+    </div>
+
+    <script>
+        function generateCard() {
+            let name = document.getElementById("name").value;
+            let age = document.getElementById("age").value;
+            let studentClass = document.getElementById("class").value;
+
+            if (name === "" || age === "" || studentClass === "") return;
+
+            document.getElementById("cName").innerText = name;
+            document.getElementById("cAge").innerText = age;
+            document.getElementById("cClass").innerText = studentClass;
+
+            document.getElementById("card").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
